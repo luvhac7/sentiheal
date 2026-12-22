@@ -1,115 +1,369 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" viewBox="0 0 1700 900" role="img" aria-labelledby="title description">
-  <title id="title">SentiHeal AWS chat architecture</title>
-  <desc id="description">The current frontend is hosted on GitHub Pages. The proposed, not-yet-deployed AWS backend authenticates users with Cognito, authorizes an AppSync GraphQL request, invokes Lambda, and calls Amazon Bedrock. CloudWatch receives operational errors. No database or transcript storage is included.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="800" viewBox="0 0 1360 800" role="img" aria-labelledby="title desc">
+  <title id="title">SentiHeal AWS Architecture</title>
+  <desc id="desc">SentiHeal cloud architecture connecting the React/Vite web UI hosted on GitHub Pages to Amazon Cognito, AWS AppSync, AWS Lambda, Amazon Bedrock, Amazon CloudWatch, AWS X-Ray, and AWS IAM, provisioned with AWS SAM and CloudFormation.</desc>
+
   <defs>
-    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
-      <path d="M1 1 L11 6 L1 11" fill="none" stroke="#263746" stroke-width="2"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#232F3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <style>
-      text { font-family: Arial, Helvetica, sans-serif; fill: #263746; }
-      .frame { fill: #fff; stroke: #263746; stroke-width: 4; }
-      .account { fill: #fff; stroke: #263746; stroke-width: 3; }
-      .node { fill: #fff; stroke: #526579; stroke-width: 2; }
-      .line { fill: none; stroke: #263746; stroke-width: 3; marker-end: url(#arrow); }
-      .data { fill: none; stroke: #526579; stroke-width: 2; stroke-dasharray: 8 6; marker-end: url(#arrow); }
-      .label { font-size: 22px; font-weight: 600; }
-      .small { font-size: 16px; }
-      .step { fill: #263746; }
-      .step-text { fill: #fff; font-size: 17px; font-weight: bold; text-anchor: middle; dominant-baseline: middle; }
-    </style>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#545B64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
   </defs>
 
-  <rect x="22" y="22" width="1656" height="856" rx="4" class="frame"/>
-  <rect x="22" y="22" width="74" height="64" fill="#263746"/>
-  <text x="59" y="64" fill="white" font-size="24" font-weight="bold" text-anchor="middle">aws</text>
-  <text x="122" y="66" font-size="30" font-weight="600">SentiHeal cloud chat request path</text>
-  <text x="1230" y="64" font-size="17" font-weight="600" fill="#9b2c2c">BACKEND DESIGN — NOT DEPLOYED</text>
+  <!-- Background -->
+  <rect x="0" y="0" width="1360" height="800" fill="#FFFFFF"/>
 
-  <rect x="510" y="130" width="1135" height="575" rx="4" class="account"/>
-  <rect x="510" y="130" width="66" height="56" fill="#263746"/>
-  <path d="M528 164c-8 0-10-12-2-16 4-10 18-8 20 1 8-4 16 5 11 12-1 2-4 3-7 3z" fill="none" stroke="white" stroke-width="2"/>
-  <text x="596" y="168" font-size="26" font-weight="600">Customer AWS Account — optional backend</text>
+  <!-- ======================== LEFT: CLIENT & STATIC HOSTING ======================== -->
+  <rect x="28" y="34" width="218" height="732" fill="#FFFFFF" stroke="#879596" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="137" y="64" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#232F3E">Client &amp; Static Hosting</text>
 
+  <!-- GitHub Actions -->
+  <g transform="translate(105,114)">
+  <rect width="64" height="64" fill="#232F3E"/>
+
+  <circle cx="22" cy="22" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="42" cy="22" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="32" cy="43" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M27 22 H37" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M22 27 V32 C22 36 27 36 27 40" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M42 27 V32 C42 36 37 36 37 40" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <polygon points="30.5,40.5 34.8,43 30.5,45.5" fill="#FFFFFF"/>
+
+</g>
+  <text x="137" y="198" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">GitHub Actions</text>
+<text x="137" y="214" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">CI/CD Workflow</text>
+
+  <!-- GitHub Pages -->
+  <g transform="translate(105,276)">
+  <rect width="64" height="64" fill="#8C4FFF"/>
+
+  <circle cx="32" cy="32" r="19" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <ellipse cx="32" cy="32" rx="9" ry="19" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+  <line x1="13.5" y1="26" x2="50.5" y2="26" stroke="#FFFFFF" stroke-width="1.9"/>
+  <line x1="13.5" y1="38" x2="50.5" y2="38" stroke="#FFFFFF" stroke-width="1.9"/>
+
+</g>
+  <text x="137" y="360" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">GitHub Pages</text>
+<text x="137" y="376" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">Static Frontend (dist/)</text>
+
+  <!-- SentiHeal Web UI -->
+  <g transform="translate(109,456)">
+  <rect x="3" y="2" width="50" height="34" rx="2.5" fill="#FFFFFF" stroke="#232F3E" stroke-width="2.2"/>
+  <rect x="8" y="7" width="40" height="22" fill="none" stroke="#232F3E" stroke-width="1.8"/>
+  <line x1="13" y1="14" x2="29" y2="14" stroke="#01A88D" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="13" y1="20" x2="36" y2="20" stroke="#232F3E" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="13" y1="25" x2="25" y2="25" stroke="#232F3E" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="42" cy="14" r="2.5" fill="#01A88D"/>
+  <line x1="22" y1="36" x2="22" y2="43" stroke="#232F3E" stroke-width="2.2"/>
+  <line x1="34" y1="36" x2="34" y2="43" stroke="#232F3E" stroke-width="2.2"/>
+  <line x1="14" y1="43" x2="42" y2="43" stroke="#232F3E" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+  <text x="137" y="526" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">SentiHeal Web UI</text>
+<text x="137" y="542" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">React 18 · TypeScript · Vite</text>
+
+  <!-- User -->
+  <g transform="translate(113,624)">
+  <circle cx="24" cy="14" r="9.5" fill="#FFFFFF" stroke="#232F3E" stroke-width="2.2"/>
+  <path d="M5 47 C5 33 43 33 43 47 Z" fill="#FFFFFF" stroke="#232F3E" stroke-width="2.2" stroke-linejoin="round"/>
+</g>
+  <text x="137" y="696" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">User</text>
+
+  <!-- ======================== MAIN: AWS CLOUD ======================== -->
+  <rect x="298" y="34" width="1034" height="732" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.7"/>
+  <!-- AWS Cloud top-left badge -->
+  <rect x="298" y="34" width="44" height="40" fill="#232F3E"/>
+  <text x="320" y="54" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.2">aws</text>
+  <path d="M308 61 Q320 68 332 61" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M330 60 L333 61 L331 64" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="358" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="500" fill="#232F3E">AWS Cloud</text>
+  <text x="1298" y="60" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9B2C2C">OPTIONAL BACKEND — NOT DEPLOYED</text>
+
+  <!-- ======================== AWS ACCOUNT ======================== -->
+  <rect x="324" y="96" width="686" height="646" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.5"/>
+  <!-- AWS Account cloud badge -->
+  <rect x="324" y="96" width="38" height="34" fill="#232F3E"/>
+  <path d="M334 120 C329 120 329 112 335 111 C336 105 345 103 349 108 C355 108 356 115 352 119 C351 120 349 120 347 120 Z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="376" y="119" font-family="Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="500" fill="#232F3E">AWS Account</text>
+
+  <!-- Authentication dashed box -->
+  <rect x="358" y="148" width="248" height="138" fill="#FFFFFF" stroke="#545B64" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="482" y="169" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">Authentication</text>
+
+  <!-- Amazon Cognito -->
+  <g transform="translate(390,184)">
+  <rect width="64" height="64" fill="#DD344C"/>
+
+  <rect x="13" y="16" width="38" height="32" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="24" cy="27" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M17.5 39 C17.5 34.5 30.5 34.5 30.5 39" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="25" x2="45" y2="25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="31" x2="45" y2="31" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="37" x2="41" y2="37" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="46" cy="44" r="7.5" fill="#DD344C" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M42.5 44 L45 46.5 L49.5 41.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+  <text x="422" y="266" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Amazon Cognito</text>
+
+  <!-- SRP / JWT ID Token -->
+  <g transform="translate(510,184)">
+  <rect width="64" height="64" fill="#D45B07"/>
+
+  <rect x="14" y="25" width="22" height="19" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M19 25 V20 C19 15 31 15 31 20 V25" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="25" cy="33" r="2.2" fill="#FFFFFF"/>
+  <line x1="25" y1="35" x2="25" y2="39" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="44" cy="23" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M44 29 V45 M44 37 H49 M44 42 H48" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+</g>
+  <text x="542" y="266" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">SRP / JWT Token</text>
+
+  <!-- AWS AppSync -->
+  <g transform="translate(450,392)">
+  <rect width="64" height="64" fill="#E7157B"/>
+
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="18 5 22 5" stroke-linecap="round"/>
+  <polygon points="32,16 46,40 18,40" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="32" cy="17" r="3.2" fill="#E7157B" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="45" cy="39" r="3.2" fill="#E7157B" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="19" cy="39" r="3.2" fill="#E7157B" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="32" cy="32" r="3.5" fill="#FFFFFF"/>
+  <path d="M44 13 L48 16 L43 19" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 51 L16 48 L21 45" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+  <text x="482" y="476" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">AWS AppSync</text>
+<text x="482" y="492" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">GraphQL API</text>
+
+  <!-- AWS X-Ray -->
+  <g transform="translate(450,592)">
+  <rect width="64" height="64" fill="#C925D1"/>
+
+  <rect x="13" y="13" width="38" height="38" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="32" cy="32" r="10" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="32" cy="32" r="3.2" fill="#FFFFFF"/>
+  <line x1="32" y1="13" x2="32" y2="22" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="32" y1="42" x2="32" y2="51" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="13" y1="32" x2="22" y2="32" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="42" y1="32" x2="51" y2="32" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="20" y1="20" x2="25" y2="25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="44" y1="20" x2="39" y2="25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="20" y1="44" x2="25" y2="39" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="44" y1="44" x2="39" y2="39" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+</g>
+  <text x="482" y="676" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">AWS X-Ray</text>
+<text x="482" y="692" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">Request Tracing</text>
+
+  <!-- Amazon CloudWatch Logs -->
+  <g transform="translate(794,154)">
+  <rect width="64" height="64" fill="#E7157B"/>
+
+  <circle cx="37" cy="35" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <line x1="44.5" y1="42.5" x2="52" y2="50" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M14 38 C10 38 10 29 16 28 C17 20 28 17 34 22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="14" y1="38" x2="25" y2="38" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <polyline points="31,37 35,33 38,36 43,30" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+  <text x="826" y="238" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Amazon CloudWatch</text>
+<text x="826" y="254" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Error Logs</text>
+
+  <!-- Chat request flow grouping -->
+  <rect x="706" y="276" width="240" height="314" fill="#FFFFFF" stroke="#E7157B" stroke-width="2"/>
+  <rect x="706" y="276" width="32" height="30" fill="#E7157B"/>
+  <!-- Pipeline badge glyph -->
+  <rect x="713" y="283" width="6" height="6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="725" y="283" width="6" height="6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="719" y="295" width="6" height="6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  <path d="M719 286 H725 M722 286 V295" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="748" y="296" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" fill="#232F3E">Chat Request Flow</text>
+
+  <!-- AWS Lambda -->
+  <g transform="translate(794,324)">
+  <rect width="64" height="64" fill="#ED7100"/>
+
+  <path d="M18 14 H28 L45 50 H35 L29 36 L20 50 H12 L25 29 L22 22 H18 Z" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linejoin="round"/>
+  <line x1="36" y1="50" x2="50" y2="50" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M35 14 H50 L44 25" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+</g>
+  <text x="826" y="406" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">AWS Lambda</text>
+<text x="826" y="422" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Node.js 22.x</text>
+
+  <!-- Amazon Bedrock -->
+  <g transform="translate(794,482)">
+  <rect width="64" height="64" fill="#01A88D"/>
+
+  <polygon points="32,11 50,21 50,43 32,53 14,43 14,21" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M32 11 V53" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M14 21 L32 31 L50 21" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M14 43 L32 33 L50 43" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="32" cy="32" r="4.5" fill="#01A88D" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="22" cy="25" r="2.2" fill="#FFFFFF"/>
+  <circle cx="42" cy="25" r="2.2" fill="#FFFFFF"/>
+  <circle cx="22" cy="39" r="2.2" fill="#FFFFFF"/>
+  <circle cx="42" cy="39" r="2.2" fill="#FFFFFF"/>
+
+</g>
+  <text x="826" y="564" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Amazon Bedrock</text>
+<text x="826" y="580" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Converse API</text>
+
+  <!-- AWS IAM -->
+  <g transform="translate(794,618)">
+  <rect width="64" height="64" fill="#DD344C"/>
+
+  <path d="M32 12 L48 18 V32 C48 42.5 40.5 49 32 52 C23.5 49 16 42.5 16 32 V18 Z" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="25" y="30" width="14" height="11" rx="1.8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M28 30 V26.5 C28 23.5 36 23.5 36 26.5 V30" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="32" cy="35.5" r="1.7" fill="#FFFFFF"/>
+
+</g>
+  <text x="826" y="700" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">AWS IAM</text>
+<text x="826" y="716" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Roles &amp; Policies</text>
+
+  <!-- ======================== IaC & DEPLOYMENT ======================== -->
+  <rect x="1068" y="96" width="238" height="646" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.5"/>
+  <!-- IaC badge (stack/deploy glyph) -->
+  <rect x="1068" y="96" width="38" height="34" fill="#232F3E"/>
+  <polygon points="1087,104 1097,109 1087,114 1077,109" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+  <polyline points="1077,114 1087,119 1097,114" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="1077,119 1087,124 1097,119" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1118" y="119" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#232F3E">IaC &amp; Deployment</text>
+
+  <!-- AWS SAM -->
+  <g transform="translate(1155,158)">
+  <rect width="64" height="64" fill="#ED7100"/>
+
+  <path d="M20 45 C12 45 11 33 19 31 C20 20 35 17 41 25 C49 25 52 34 48 41 C46 44 43 45 40 45 Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <polyline points="26,33 31,38 39,29" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+  <text x="1187" y="242" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">AWS SAM</text>
+<text x="1187" y="258" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">Build &amp; Deploy</text>
+
+  <!-- AWS CloudFormation -->
+  <g transform="translate(1155,324)">
+  <rect width="64" height="64" fill="#E7157B"/>
+
+  <rect x="13" y="13" width="16" height="38" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <rect x="33" y="13" width="18" height="17" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <rect x="33" y="34" width="18" height="17" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <line x1="17" y1="21" x2="25" y2="21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="17" y1="27" x2="25" y2="27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="17" y1="33" x2="25" y2="33" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="38" y1="21.5" x2="46" y2="21.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="38" y1="42.5" x2="46" y2="42.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+</g>
+  <text x="1187" y="408" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">AWS CloudFormation</text>
+<text x="1187" y="424" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">Stack Provisioning</text>
+
+  <!-- infra/template.yaml -->
+  <g transform="translate(1165,488)">
+  <rect x="2" y="2" width="40" height="48" fill="#FFFFFF" stroke="#ED7100" stroke-width="2.4"/>
+  <rect x="8" y="10" width="7" height="7" fill="none" stroke="#ED7100" stroke-width="2"/>
+  <rect x="8" y="22" width="7" height="7" fill="none" stroke="#ED7100" stroke-width="2"/>
+  <rect x="8" y="34" width="7" height="7" fill="none" stroke="#ED7100" stroke-width="2"/>
+  <line x1="20" y1="13.5" x2="35" y2="13.5" stroke="#ED7100" stroke-width="2.2"/>
+  <line x1="20" y1="25.5" x2="35" y2="25.5" stroke="#ED7100" stroke-width="2.2"/>
+  <line x1="20" y1="37.5" x2="31" y2="37.5" stroke="#ED7100" stroke-width="2.2"/>
+</g>
+  <text x="1187" y="558" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">SAM Template</text>
+<text x="1187" y="574" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">infra/template.yaml</text>
+
+  <!-- backend/chat/index.mjs -->
+  <g transform="translate(1165,624)">
+  <rect x="2" y="2" width="40" height="48" fill="#FFFFFF" stroke="#ED7100" stroke-width="2.4"/>
+  <polyline points="17,19 10,26 17,33" fill="none" stroke="#ED7100" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="27,19 34,26 27,33" fill="none" stroke="#ED7100" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="24" y1="16" x2="20" y2="36" stroke="#ED7100" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+  <text x="1187" y="694" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Resolver Handler</text>
+<text x="1187" y="710" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">backend/chat/index.mjs</text>
+
+  <!-- ======================== CONNECTORS & ARROWS ======================== -->
+
+  <!-- 1: GitHub Actions -> GitHub Pages -->
+  <path d="M137 220 V272" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 2: GitHub Pages -> SentiHeal Web UI -->
+  <path d="M137 382 V450" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- User -> SentiHeal Web UI -->
+  <path d="M137 618 V552" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 3: SentiHeal Web UI -> Authentication box (Cognito SRP sign-in) -->
+  <path d="M174 470 H272 V216 H354" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 4: SentiHeal Web UI -> AWS AppSync (GraphQL + ID Token) -->
+  <path d="M174 492 H388 V424 H446" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 5: Authentication -> AWS AppSync (JWT verification) -->
+  <path d="M482 286 V388" fill="none" stroke="#545B64" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- 6: AWS AppSync -> AWS Lambda -->
+  <path d="M514 424 H668 V356 H790" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 7: AWS Lambda -> Amazon Bedrock (starts cleanly below "Node.js 22.x") -->
+  <path d="M826 426 V478" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 8a: AWS AppSync -> Amazon CloudWatch Logs -->
+  <path d="M514 408 H636 V186 H790" fill="none" stroke="#545B64" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- 8b: AWS Lambda -> Amazon CloudWatch Logs (routes cleanly outside right side of pipeline title & error logs text) -->
+  <path d="M858 356 H978 V186 H862" fill="none" stroke="#545B64" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- 9: AWS AppSync -> AWS X-Ray -->
+  <path d="M482 498 V588" fill="none" stroke="#545B64" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- IAM dashed line to the chat request flow -->
+  <path d="M826 618 V594" fill="none" stroke="#545B64" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- 10: IaC & Deployment -> AWS Account -->
+  <path d="M1068 356 H1014" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ======================== STEP BADGES (1..10) ======================== -->
   <g>
-    <rect x="66" y="285" width="170" height="104" rx="7" class="node"/>
-    <rect x="66" y="285" width="10" height="104" fill="#526579"/>
-    <text x="151" y="326" text-anchor="middle" class="label">User</text>
-    <text x="151" y="357" text-anchor="middle" class="small">Browser</text>
-  </g>
+  <circle cx="110" cy="246" r="13" fill="#232F3E"/>
+  <text x="110" y="246.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+</g>
   <g>
-    <rect x="286" y="285" width="184" height="104" rx="7" class="node"/>
-    <rect x="286" y="285" width="10" height="104" fill="#8c4fff"/>
-    <text x="378" y="326" text-anchor="middle" class="label">GitHub Pages</text>
-    <text x="378" y="357" text-anchor="middle" class="small">Vite static frontend</text>
-  </g>
-  <circle cx="260" cy="262" r="17" class="step"/><text x="260" y="262" class="step-text">1</text>
-  <path d="M236 337 H286" class="line"/>
-
+  <circle cx="110" cy="416" r="13" fill="#232F3E"/>
+  <text x="110" y="416.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+</g>
   <g>
-    <rect x="565" y="250" width="190" height="120" rx="7" class="node"/>
-    <rect x="565" y="250" width="10" height="120" fill="#dd344c"/>
-    <text x="660" y="294" text-anchor="middle" class="label">Amazon Cognito</text>
-    <text x="660" y="325" text-anchor="middle" class="small">User Pool sign-in</text>
-    <text x="660" y="349" text-anchor="middle" class="small">ID token</text>
-  </g>
+  <circle cx="216" cy="444" r="13" fill="#232F3E"/>
+  <text x="216" y="444.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+</g>
   <g>
-    <rect x="825" y="250" width="190" height="120" rx="7" class="node"/>
-    <rect x="825" y="250" width="10" height="120" fill="#e7157b"/>
-    <text x="920" y="294" text-anchor="middle" class="label">AWS AppSync</text>
-    <text x="920" y="325" text-anchor="middle" class="small">Cognito-authorized</text>
-    <text x="920" y="349" text-anchor="middle" class="small">GraphQL API</text>
-  </g>
+  <circle cx="354" cy="464" r="13" fill="#232F3E"/>
+  <text x="354" y="464.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+</g>
   <g>
-    <rect x="1080" y="250" width="200" height="120" rx="7" class="node"/>
-    <rect x="1080" y="250" width="10" height="120" fill="#ed7100"/>
-    <text x="1180" y="294" text-anchor="middle" class="label">AWS Lambda</text>
-    <text x="1180" y="325" text-anchor="middle" class="small">Validate current message</text>
-    <text x="1180" y="349" text-anchor="middle" class="small">No transcript storage</text>
-  </g>
+  <circle cx="454" cy="336" r="13" fill="#232F3E"/>
+  <text x="454" y="336.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
+</g>
   <g>
-    <rect x="1380" y="250" width="220" height="120" rx="7" class="node"/>
-    <rect x="1380" y="250" width="10" height="120" fill="#ed7100"/>
-    <text x="1490" y="294" text-anchor="middle" class="label">Amazon Bedrock</text>
-    <text x="1490" y="325" text-anchor="middle" class="small">Converse API</text>
-    <text x="1490" y="349" text-anchor="middle" class="small">Foundation model</text>
-  </g>
-
-  <circle cx="530" cy="228" r="17" class="step"/><text x="530" y="228" class="step-text">2</text>
-  <circle cx="790" cy="228" r="17" class="step"/><text x="790" y="228" class="step-text">3</text>
-  <circle cx="1048" cy="228" r="17" class="step"/><text x="1048" y="228" class="step-text">4</text>
-  <circle cx="1347" cy="228" r="17" class="step"/><text x="1347" y="228" class="step-text">5</text>
-
-  <path d="M470 305 H565" class="line"/>
-  <text x="478" y="291" class="small">sign in</text>
-  <path d="M755 310 H825" class="data"/>
-  <text x="756" y="296" class="small">auth</text>
-  <path d="M470 378 H790 V430 H920 V370" class="line"/>
-  <text x="540" y="454" class="small">current message + Cognito ID token</text>
-  <path d="M1015 310 H1080" class="line"/>
-  <path d="M1280 310 H1380" class="line"/>
-  <text x="1300" y="294" class="small">model request</text>
-
+  <circle cx="744" cy="332" r="13" fill="#232F3E"/>
+  <text x="744" y="332.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">6</text>
+</g>
   <g>
-    <rect x="910" y="500" width="290" height="100" rx="7" class="node"/>
-    <rect x="910" y="500" width="10" height="100" fill="#d86613"/>
-    <text x="1055" y="541" text-anchor="middle" class="label">Amazon CloudWatch</text>
-    <text x="1055" y="572" text-anchor="middle" class="small">Operational errors only</text>
-  </g>
-  <path d="M1180 370 V480 Q1180 490 1170 490 V500" class="data"/>
-  <text x="1195" y="448" class="small">redacted error metadata</text>
-
+  <circle cx="854" cy="452" r="13" fill="#232F3E"/>
+  <text x="854" y="452.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">7</text>
+</g>
   <g>
-    <rect x="565" y="500" width="260" height="100" rx="7" class="node"/>
-    <rect x="565" y="500" width="10" height="100" fill="#527fff"/>
-    <text x="695" y="541" text-anchor="middle" class="label">AWS SAM / CloudFormation</text>
-    <text x="695" y="572" text-anchor="middle" class="small">Backend provisioning template</text>
-  </g>
-
-  <text x="66" y="474" font-size="17" font-weight="600">Response returns to the browser along the authenticated request path.</text>
-  <rect x="66" y="650" width="1534" height="100" rx="6" fill="#f3f5f7" stroke="#c3cbd3"/>
-  <text x="96" y="686" font-size="18" font-weight="600">Intentionally not included:</text>
-  <text x="342" y="686" font-size="17">DynamoDB or transcript persistence · automated crisis detection/dispatch · SNS · S3/CloudFront</text>
-  <text x="96" y="722" font-size="17">No HIPAA/compliance claim. GitHub Pages is the current host; AWS resources above require deployment.</text>
-
-  <text x="66" y="812" font-size="16" fill="#66788a">Cloud chat requires Cognito sign-in and explicit consent. The client sends one message; the app does not contact emergency services.</text>
+  <circle cx="664" cy="212" r="13" fill="#232F3E"/>
+  <text x="664" y="212.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">8</text>
+</g>
+  <g>
+  <circle cx="454" cy="542" r="13" fill="#232F3E"/>
+  <text x="454" y="542.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">9</text>
+</g>
+  <g>
+  <circle cx="1041" cy="326" r="13" fill="#232F3E"/>
+  <text x="1041" y="326.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">10</text>
+</g>
 </svg>
