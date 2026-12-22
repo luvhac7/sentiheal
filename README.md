@@ -230,6 +230,10 @@ Pushes to `main` (or manual `workflow_dispatch` triggers) run `.github/workflows
 
 1. Checks out the repository and configures Node.js 20.
 2. Runs `npm ci`, `npm run test:backend`, and `npm run build` with `VITE_*` repository variables.
-3. Uploads `dist/` and deploys to GitHub Pages.
+3. Enables GitHub Pages, uploads `dist/`, and deploys it.
+
+Add a repository Actions secret named `PAGES_TOKEN` with Pages write access so the
+workflow can enable Pages when it has not been enabled yet. The deployment itself uses
+the workflow's `GITHUB_TOKEN`.
 
 Netlify deployment is also configured via `netlify.toml` with SPA fallback routing to `/index.html`.
